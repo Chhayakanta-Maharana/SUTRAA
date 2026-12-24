@@ -165,6 +165,12 @@ export default function NewChatModal() {
   useEffect(() => {
     if (showNewChatModal) {
       loadSutraaUsers();
+      // Automatically load & sync phone contacts when Add/New Chat is opened
+      importPhoneContacts().then((res) => {
+        if (res?.success && res.count > 0) {
+          showToast(`Synced ${res.count} phone contacts 📱`);
+        }
+      }).catch(() => {});
     }
   }, [showNewChatModal]);
 
