@@ -1,25 +1,26 @@
 # SUTRAA - WhatsApp-Style Messaging & Calling Application
 
-**SUTRAA** is a messaging and calling application built to match WhatsApp architecture and design down to the pixel, backed by **Neon PostgreSQL** cloud database and compiled into a standalone **Android APK**.
+**SUTRAA** is a messaging and calling application built to match WhatsApp architecture and design down to the pixel, backed by **Neon PostgreSQL** cloud database, **End-to-End Encryption (ECDH + AES-256-GCM)**, dynamic **Anime & Movie Themes**, and compiled into a standalone **Android APK**.
 
 ---
 
-## 📱 Generated Android APK
-The compiled APK file is ready for installation:
-- **File location:** `C:\Users\Admin\Downloads\InstaConnect\SUTRAA.apk`
-- **File size:** `4.25 MB`
+## 📲 Download SUTRAA Android App (`SUTRAA.apk`)
+
+[![Download SUTRAA APK](https://img.shields.io/badge/Download-SUTRAA.apk%20(9.22%20MB)-00A884?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Chhayakanta-Maharana/SUTRAA/raw/main/SUTRAA.apk)
+
+- **Direct Download Link:** 👉 [Click here to Download SUTRAA.apk](https://github.com/Chhayakanta-Maharana/SUTRAA/raw/main/SUTRAA.apk)
+- **View APK File on GitHub:** [SUTRAA.apk](./SUTRAA.apk)
+- **File Size:** `9.22 MB`
 - **Package Name:** `com.sutraa.messenger`
 - **Target OS:** Android 7.0 (API 24) to Android 15 (API 36)
 
 ### How to Install on Your Android Phone:
-1. **Via Direct Download (Wi-Fi):**
-   - Ensure your phone is connected to the same Wi-Fi network.
-   - Open Chrome on your phone and open:
-     `http://192.168.1.40:5000/download/sutraa.apk`
-   - Tap **Download** and tap the downloaded `.apk` file to install.
-2. **Via USB Cable / File Transfer:**
-   - Transfer `SUTRAA.apk` from `C:\Users\Admin\Downloads\InstaConnect\SUTRAA.apk` to your phone via USB or Google Drive.
-   - Tap **Install**. (If prompted, allow "Install unknown apps").
+1. **Direct Download from GitHub (Recommended):**
+   - Open this repository on your phone's browser and tap **[Download SUTRAA.apk](https://github.com/Chhayakanta-Maharana/SUTRAA/raw/main/SUTRAA.apk)**.
+   - Once downloaded, open `SUTRAA.apk` and tap **Install** *(allow "Install unknown apps" if prompted)*.
+2. **Via Local Wi-Fi Server:**
+   - Start the backend server on your PC (`node server/index.js`).
+   - On the same Wi-Fi, open `http://<YOUR-PC-IP>:5000/download` on your phone's browser and tap **Download SUTRAA APK**.
 
 ---
 
