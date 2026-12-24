@@ -33,7 +33,7 @@ function MainApp() {
   // If not logged in, show WhatsApp Mobile Onboarding & OTP Flow
   if (!isAuthenticated) {
     return (
-      <div className={`w-full h-screen max-w-md mx-auto flex flex-col relative overflow-hidden shadow-2xl font-sans transition-colors ${
+      <div className={`w-full h-[100dvh] max-w-md mx-auto flex flex-col relative overflow-hidden shadow-2xl font-sans transition-colors ${
         isDarkMode ? 'dark bg-[#111b21] text-white' : 'bg-white text-gray-900'
       }`}>
         <AuthScreen />
@@ -44,20 +44,25 @@ function MainApp() {
   const containerBg = theme?.bgBase || (isDarkMode ? 'bg-[#111b21]' : 'bg-white');
 
   return (
-    <div className={`w-full h-screen max-w-md mx-auto flex flex-col relative overflow-hidden shadow-2xl font-sans transition-colors duration-500 ${
+    <div className={`w-full h-[100dvh] max-w-md mx-auto flex flex-col relative overflow-hidden shadow-2xl font-sans transition-colors duration-500 ${
       isDarkMode ? 'dark text-white' : 'text-gray-900'
     } ${containerBg}`}>
       {/* Dynamic Themed Background Wallpaper & Aura */}
       {theme?.isThemed && (theme?.characterWatermark || theme?.characterArt || theme?.wallpaperUrl) && (
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
           <div
-            className="w-full h-full bg-cover bg-center transform scale-105 filter blur-[1px] opacity-25"
+            className="w-full h-full bg-cover bg-center bg-no-repeat filter blur-[0.5px] transition-all duration-500"
             style={{
               backgroundImage: `url(${theme.characterWatermark || theme.characterArt || theme.wallpaperUrl})`,
               opacity: (wallpaperIntensity || 0.55) * 0.45
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/65 to-black/95" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(180deg, rgba(11,20,26,0.78) 0%, rgba(11,20,26,0.52) 45%, rgba(11,20,26,0.92) 100%)`
+            }}
+          />
           <div
             className="absolute inset-0 pointer-events-none opacity-40 mix-blend-screen"
             style={{

@@ -1159,8 +1159,63 @@ export const ChatProvider = ({ children }) => {
     );
   };
 
-  // Import phone contacts from Android device address book!
+  // Import phone contacts from Android device address book (Capacitor Native + Web fallback)
   const importPhoneContacts = async () => {
+    // 1. Try Native Android Capacitor Contacts plugin first
+    try {
+      const { Contacts } = await import('@capacitor-community/contacts');
+      const perm = await Contacts.requestPermissions();
+      if (perm?.contacts === 'granted' || perm?.contacts === 'limited') {
+        setContactsPermission('granted');
+        localStorage.setItem('sutraa_contacts_permission', 'granted');
+        const result = await Contacts.getContacts({
+          projection: { name: true, phones: true }
+        });
+        const deviceContacts = (result?.contacts || [])
+          .map((c) => {
+            const name = c.name?.display || [c.name?.given, c.name?.family].filter(Boolean).join(' ') || 'Phone Contact';
+            const phone = c.phones?.[0]?.number || '';
+            return { name: name.trim(), phone: phone.trim() };
+          })
+          .filter((c) => c.phone);
+
+        if (deviceContacts.length > 0) {
+          // Sync with SUTRAA backend to check who is already registered
+          const syncRes = await syncContactsWithSutraa(deviceContacts);
+          const registeredMap = new Map();
+          (syncRes?.registered || []).forEach((u) => {
+            const clean = (u.phone || '').replace(/\D/g, '').slice(-10);
+            if (clean) registeredMap.set(clean, u);
+          });
+
+          // Import up to 50 contacts into local chat/contact directory
+          const toImport = deviceContacts.slice(0, 50);
+          for (const item of toImport) {
+            const clean = item.phone.replace(/\D/g, '').slice(-10);
+            const registeredUser = registeredMap.get(clean);
+            const alreadyInChats = (chats || []).some(
+              (ch) => ch.phone && ch.phone.replace(/\D/g, '').slice(-10) === clean
+            );
+            if (!alreadyInChats) {
+              await createNewChat({
+                name: registeredUser?.name || item.name,
+                phone: item.phone,
+                type: 'direct',
+                category: 'personal',
+                is_online: Boolean(registeredUser?.is_online),
+                public_key: registeredUser?.public_key || null,
+                avatar: registeredUser?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(item.name)}&background=00a884&color=fff&size=128`
+              });
+            }
+          }
+          return { success: true, count: toImport.length, registeredCount: registeredMap.size };
+        }
+      }
+    } catch (e) {
+      // Not running on native Android or plugin unavailable; fall back to Web Contacts API
+    }
+
+    // 2. Web Contacts Picker API fallback (Chrome on Android)
     if ('contacts' in navigator && 'ContactsManager' in window) {
       try {
         const props = ['name', 'tel'];

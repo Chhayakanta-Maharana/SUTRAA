@@ -389,14 +389,19 @@ export default function ChatScreen() {
       {currentTheme?.isThemed && (
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
           <div
-            className="absolute inset-0 bg-cover bg-center transition-all duration-700 transform scale-100 ease-out"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ease-out"
             style={{
               backgroundImage: `url(${currentTheme.characterWatermark || currentTheme.characterArt})`,
               opacity: wallpaperIntensity || 0.55,
-              filter: 'contrast(1.15) saturate(1.1)',
+              filter: 'contrast(1.1) saturate(1.08)',
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 pointer-events-none" />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: `linear-gradient(180deg, rgba(11,20,26,0.78) 0%, rgba(11,20,26,0.48) 50%, rgba(11,20,26,0.92) 100%)`
+            }}
+          />
           <div
             className="absolute inset-0 pointer-events-none opacity-40 mix-blend-screen"
             style={{
